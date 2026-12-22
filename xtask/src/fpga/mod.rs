@@ -242,6 +242,7 @@ fn disable_cpu_idle(cpu: usize, target_host: Option<&str>) -> Result<()> {
 fn fix_permissions(target_host: Option<&str>) -> Result<()> {
     run_command(target_host, "sudo chmod 666 /dev/uio0")?;
     run_command(target_host, "sudo chmod 666 /dev/uio1")?;
+    run_command(target_host, "sudo chmod 666 /dev/uio2")?;
     Ok(())
 }
 

@@ -399,7 +399,7 @@ pub extern "C" fn rom_entry() -> ! {
     #[cfg(feature = "ocp-lock")]
     let ocp_lock_config = caliptra_mcu_romtime::ocp_lock::RomConfig {
         platform: Some(&mut ocp_platform),
-        key_release_addr: 0xA401_0200,
+        key_release_addr: 0xA402_0200,
         ..Default::default()
     };
 

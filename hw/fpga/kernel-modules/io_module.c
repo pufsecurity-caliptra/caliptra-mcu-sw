@@ -146,6 +146,12 @@ int init_module(void)
     uio_info2.mem[0].size = 0x00009000;
     uio_info2.mem[0].memtype = UIO_MEM_PHYS;
 
+    // PUFs FPGA Wrapper
+    uio_info2.mem[1].name = "pufs_fpga_wrapper";
+    uio_info2.mem[1].addr = 0xA4020000;
+    uio_info2.mem[1].size = 0x00010000;
+    uio_info2.mem[1].memtype = UIO_MEM_PHYS;
+
     // Register device
     if (uio_register_device(&uio_dev2, &uio_info2) < 0)
     {
