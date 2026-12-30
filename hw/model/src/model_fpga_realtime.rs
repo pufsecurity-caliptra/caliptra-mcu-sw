@@ -507,9 +507,9 @@ impl McuHwModel for ModelFpgaRealtime {
         // heap Vec + `copy_from_slice` so LLVM emits a memcpy: byte-by-byte
         // writes to the FPGA block RAM fault with SIGBUS.
         if let Some(otp_memory) = params.otp_memory {
+            base.set_mci_boot_seq_brkpoint(true);
             base.set_subsystem_reset(true);
             std::thread::sleep(Duration::from_micros(1));
-            base.set_mci_boot_seq_brkpoint(true);
             base.set_subsystem_reset(false);
             if let Err(e) = base.wait_for_mci_boot_breakpoint(Duration::from_secs(1)) {
                 println!("Note: {e}; programming OTP overlay anyway");
@@ -539,8 +539,8 @@ impl McuHwModel for ModelFpgaRealtime {
             let now = base.otp_slice().to_vec();
             ModelFpgaSubsystem::check_otp_reset(&now, &otp_data);
             base.otp_slice().copy_from_slice(&otp_data);
-            base.set_subsystem_reset(true);
             base.set_mci_boot_seq_brkpoint(false);
+            base.set_subsystem_reset(true);
             base.set_subsystem_reset(false);
         }
 
