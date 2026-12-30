@@ -63,8 +63,8 @@ int init_module(void)
 
     // Caliptra MMIO interface
     uio_info0.mem[1].name = "caliptra";
-    uio_info0.mem[1].addr = 0xA4100000;
-    uio_info0.mem[1].size = 0x00040000;
+    uio_info0.mem[1].addr = 0x422000000;
+    uio_info0.mem[1].size = 0x000020000;
     uio_info0.mem[1].memtype = UIO_MEM_PHYS;
 
     // Caliptra ROM
@@ -81,8 +81,8 @@ int init_module(void)
 
     // MCU SRAM
     uio_info0.mem[4].name = "mcu_sram";
-    uio_info0.mem[4].addr = 0xB0080000;
-    uio_info0.mem[4].size = 0x00080000;
+    uio_info0.mem[4].addr = 0x420000000;
+    uio_info0.mem[4].size = 0x000010000;
     uio_info0.mem[4].memtype = UIO_MEM_PHYS;
 
 
@@ -100,8 +100,8 @@ int init_module(void)
 
     // LC
     uio_info1.mem[0].name = "lc";
-    uio_info1.mem[0].addr = 0xA4040000;
-    uio_info1.mem[0].size = 0x00002000;
+    uio_info1.mem[0].addr = 0x424000400;
+    uio_info1.mem[0].size = 0x000000C00;
     uio_info1.mem[0].memtype = UIO_MEM_PHYS;
 
     // MCU ROM Backdoor
@@ -112,20 +112,20 @@ int init_module(void)
 
     // I3C
     uio_info1.mem[2].name = "ss_i3c";
-    uio_info1.mem[2].addr = 0xA4030000;
-    uio_info1.mem[2].size = 0x00010000;
+    uio_info1.mem[2].addr = 0x423000000;
+    uio_info1.mem[2].size = 0x000001000;
     uio_info1.mem[2].memtype = UIO_MEM_PHYS;
 
     // MCI
     uio_info1.mem[3].name = "mci";
-    uio_info1.mem[3].addr = 0xA8000000;
-    uio_info1.mem[3].size = 0x01000000;
+    uio_info1.mem[3].addr = 0x421000000;
+    uio_info1.mem[3].size = 0x000E00000;
     uio_info1.mem[3].memtype = UIO_MEM_PHYS;
 
     // OTP
     uio_info1.mem[4].name = "otp";
-    uio_info1.mem[4].addr = 0xA4060000;
-    uio_info1.mem[4].size = 0x00002000;
+    uio_info1.mem[4].addr = 0x424000000;
+    uio_info1.mem[4].size = 0x000000400;
     uio_info1.mem[4].memtype = UIO_MEM_PHYS;
 
 
