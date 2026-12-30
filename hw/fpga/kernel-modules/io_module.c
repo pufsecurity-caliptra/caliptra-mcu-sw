@@ -100,8 +100,8 @@ int init_module(void)
 
     // LC
     uio_info1.mem[0].name = "lc";
-    uio_info1.mem[0].addr = 0x424000400;
-    uio_info1.mem[0].size = 0x000000C00;
+    uio_info1.mem[0].addr = 0x424001000;
+    uio_info1.mem[0].size = 0x000000200;
     uio_info1.mem[0].memtype = UIO_MEM_PHYS;
 
     // MCU ROM Backdoor
@@ -125,7 +125,7 @@ int init_module(void)
     // OTP
     uio_info1.mem[4].name = "otp";
     uio_info1.mem[4].addr = 0x424000000;
-    uio_info1.mem[4].size = 0x000000400;
+    uio_info1.mem[4].size = 0x000000200;
     uio_info1.mem[4].memtype = UIO_MEM_PHYS;
 
 
